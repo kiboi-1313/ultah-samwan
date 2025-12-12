@@ -1,0 +1,360 @@
+/* Reset & Font */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    line-height: 1.6;
+    background-color: #fff5f8; /* Latar belakang pink sangat muda */
+    color: #4a4a4a;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Fredoka', cursive;
+    color: #ff6b81; /* Warna pink cerah untuk judul */
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- INTRO OVERLAY (CANDLE ANIMATION) --- */
+#intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #2c1e31; /* Latar gelap untuk suasana tiup lilin */
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease-out;
+    cursor: pointer;
+}
+
+#intro-overlay.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.candle-container {
+    text-align: center;
+}
+
+.candle-container h2 {
+    color: #ffd700;
+    margin-bottom: 10px;
+}
+
+/* Cake & Candle CSS */
+.cake {
+    position: relative;
+    width: 200px;
+    height: 150px;
+    margin: 50px auto;
+}
+
+.plate {
+    position: absolute;
+    bottom: -10px;
+    left: -25px;
+    width: 250px;
+    height: 20px;
+    background-color: #eee;
+    border-radius: 50%;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+.layer {
+    position: absolute;
+    width: 200px;
+    border-radius: 10px;
+}
+
+.layer-bottom { bottom: 0; height: 50px; background: #ff9eb5; }
+.layer-middle { bottom: 50px; height: 50px; background: #ffd166; }
+.layer-top { bottom: 100px; height: 50px; background: #a2d2ff; }
+
+.icing {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 20px;
+    background: #fff;
+    border-radius: 20px 20px 0 0;
+}
+.icing::before, .icing::after {
+    content: '';
+    position: absolute;
+    background: #fff;
+    width: 40px;
+    height: 30px;
+    border-radius: 50%;
+    top: 10px;
+}
+.icing::before { left: 30px; }
+.icing::after { right: 30px; }
+
+
+.candle {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 50px;
+    background: repeating-linear-gradient(45deg, #ff6b81, #ff6b81 5px, #fff 5px, #fff 10px);
+    border-radius: 3px;
+}
+
+.wick {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 10px;
+    background: #333;
+    border-radius: 2px;
+}
+
+.flame {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 20px;
+    height: 20px;
+    background: #ffd700;
+    border-radius: 0 50% 50% 50%;
+    box-shadow: 0 0 10px #ffd700, 0 0 20px #ff6b81;
+    animation: flicker 0.5s infinite alternate;
+    transform-origin: bottom center;
+    transition: all 0.3s ease;
+}
+
+/* Saat lilin ditiup */
+.flame.blown {
+    transform: translateX(-50%) scale(0);
+    opacity: 0;
+    box-shadow: none;
+}
+
+@keyframes flicker {
+    0% { transform: translateX(-50%) rotate(45deg) scale(1); opacity: 1; }
+    100% { transform: translateX(-50%) rotate(45deg) scale(1.1); opacity: 0.9; }
+}
+
+
+/* --- MAIN CONTENT STYLES --- */
+#main-content {
+    opacity: 0;
+    transition: opacity 1s ease-in;
+}
+
+#main-content.visible {
+    opacity: 1;
+}
+
+header {
+    background: linear-gradient(135deg, #ff9eb5, #ffd166);
+    color: white;
+    padding: 80px 0;
+    text-align: center;
+    border-bottom-left-radius: 50% 20px;
+    border-bottom-right-radius: 50% 20px;
+}
+
+header h1 {
+    color: #fff;
+    font-size: 2.8em;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+section h2 {
+    margin-bottom: 40px;
+    font-size: 2em;
+}
+
+/* Gallery */
+.photo-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.bd-photo {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 5px 5px 15px rgba(255, 107, 129, 0.3);
+    transition: transform 0.3s ease;
+    border: 4px solid #fff;
+}
+
+.bd-photo:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+/* Button */
+.btn-popup {
+    background: linear-gradient(to right, #ff6b81, #ff9eb5);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255, 107, 129, 0.4);
+    transition: transform 0.2s;
+    font-family: 'Fredoka', cursive;
+}
+
+.btn-popup:hover {
+    transform: translateY(-3px);
+}
+
+/* Timeline */
+.timeline {
+    text-align: left;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: #ffd166;
+    border-radius: 2px;
+}
+
+.timeline-item {
+    margin-bottom: 30px;
+    position: relative;
+    padding-left: 50px;
+}
+
+.timeline-item::before {
+    content: '🎂'; /* Ikon kue untuk timeline */
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    border: 3px solid #ff6b81;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 35px;
+    font-size: 20px;
+    z-index: 2;
+}
+
+.timeline-item h3 {
+    color: #ff6b81;
+    margin-bottom: 10px;
+}
+
+.timeline-item p {
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+/* Messages */
+.message-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.message {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    max-width: 400px;
+    position: relative;
+    border-top: 5px solid #a2d2ff;
+}
+.message:nth-child(2) {
+    border-top: 5px solid #ffd166;
+}
+
+.message p {
+    font-style: italic;
+    font-size: 1.1em;
+}
+
+/* Footer */
+footer {
+    background: #ff6b81;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+/* Modal (Tetap sama, hanya ganti warna sedikit) */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: #fff5f8;
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 20px;
+    width: 80%;
+    max-width: 600px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    border: 3px solid #ff9eb5;
+}
+
+.close {
+    color: #aaa;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #ff6b81;
+}
